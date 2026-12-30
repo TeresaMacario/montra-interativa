@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Montra interativa de malas de senhora.">
+  <title>Montra | Coleção de malas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="wordmark" href="#" aria-label="Montra, início">ATELIER <span>MONTRA</span></a>
+    <span class="header-note">COLEÇÃO · 01</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="kicker">UMA EXPOSIÇÃO INTERATIVA</p>
+      <h1>Detalhes que<br><em>fazem a diferença.</em></h1>
+      <p>Explora a montra. Seleciona uma mala, um foco de luz ou um elemento de exposição para conheceres a intenção de cada escolha.</p>
+    </section>
+
+    <section class="display">
+      <div class="display-topline">
+        <span>A MONTRA</span>
+        <span>CLICA NOS PONTOS PARA EXPLORAR <b>↘</b></span>
+      </div>
+
+      <div class="window" aria-label="Montra de malas de senhora com elementos interativos">
+        <img class="window-image" src="assets/montra-malas.webp" alt="Montra elegante com três malas de senhora em tons bege e castanho, prateleiras e focos de iluminação quente">
+
+        <!-- Malas: artigos -->
+        <button class="hotspot bag bag-left" data-info="bagLeft" aria-label="Explorar mala bege à esquerda"><span>01</span></button>
+        <button class="hotspot bag bag-center" data-info="bagCenter" aria-label="Explorar mala castanha ao centro"><span>02</span></button>
+        <button class="hotspot bag bag-right" data-info="bagRight" aria-label="Explorar mala castanha à direita"><span>03</span></button>
+
+        <!-- Iluminação -->
+        <button class="hotspot light light-left" data-info="lighting" aria-label="Explorar iluminação esquerda"><span>LUZ</span></button>
+        <button class="hotspot light light-center" data-info="lighting" aria-label="Explorar iluminação central"><span>LUZ</span></button>
+        <button class="hotspot light light-right" data-info="lighting" aria-label="Explorar iluminação direita"><span>LUZ</span></button>
+
+        <!-- Elementos de exposição -->
+        <button class="hotspot shelf shelf-left" data-info="display" aria-label="Explorar prateleiras de exposição"><span>EXPOSIÇÃO</span></button>
+        <button class="hotspot shelf shelf-right" data-info="display" aria-label="Explorar prateleiras de exposição"><span>EXPOSIÇÃO</span></button>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-dot bag-dot"></i> Artigos · malas</span>
+        <span><i class="legend-dot light-dot"></i> Iluminação</span>
+        <span><i class="legend-dot shelf-dot"></i> Acessórios de exposição</span>
+      </div>
+    </section>
+
+    <section class="hint">
+      <span class="hint-mark">＋</span>
+      <div><strong>Como explorar a montra</strong><p>Seleciona um dos pontos assinalados. Abre-se uma ficha com a explicação da escolha e do efeito pretendido.</p></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <section class="info-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
+      <button class="close" id="close" aria-label="Fechar janela">×</button>
+      <p class="kicker" id="info-category">ELEMENTO DA MONTRA</p>
+      <h2 id="info-title">Título</h2>
+      <p class="lead" id="info-lead"></p>
+      <div class="rule"></div>
+      <p class="label">INTENÇÃO / OBJETIVO</p>
+      <p class="description" id="info-description"></p>
+      <p class="label secondary-label">O QUE SE PRETENDE TRANSMITIR</p>
+      <p class="description" id="info-effect"></p>
+    </section>
+  </div>
+
+  <footer><span>ATELIER MONTRA</span><span>Projeto demonstrativo · Montra interativa</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
