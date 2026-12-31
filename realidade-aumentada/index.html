@@ -37,5 +37,84 @@
 
             <a-entity camera></a-entity>
         </a-scene>
-    </body>
+   <style>
+#temas-montra {
+  position: fixed;
+  top: 12px;
+  left: 10px;
+  right: 10px;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-family: Arial, sans-serif;
+}
+#temas-montra button {
+  background: #f3efe8;
+  color: #333;
+  border: 1px solid #b9aa96;
+  border-radius: 20px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+#explicacao-montra {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 15px;
+  right: 15px;
+  bottom: 20px;
+  background: #fffaf2;
+  color: #333;
+  padding: 20px;
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+  max-height: 55vh;
+  overflow-y: auto;
+  box-shadow: 0 3px 20px #0005;
+}
+#explicacao-montra button {
+  background: #544536;
+  color: white;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 20px;
+}
+</style>
+
+<div id="temas-montra">
+  <button onclick="mostrarTema(0)">Iluminação</button>
+  <button onclick="mostrarTema(1)">Cor e fundo</button>
+  <button onclick="mostrarTema(2)">Suportes</button>
+  <button onclick="mostrarTema(3)">Composição</button>
+  <button onclick="mostrarTema(4)">Materiais</button>
+  <button onclick="mostrarTema(5)">Cenografia</button>
+</div>
+
+<div id="explicacao-montra">
+  <h3 id="titulo-tema"></h3>
+  <p id="texto-tema"></p>
+  <button onclick="fecharTema()">Fechar</button>
+</div>
+
+<script>
+const temas = [
+["Iluminação", "A iluminação destaca os elementos principais, cria profundidade e orienta o olhar. Boa prática: utilizar focos direcionados. A evitar: luz uniforme que não cria pontos de interesse."],
+["Cor e fundo", "As cores e o fundo criam o ambiente da montra. Boa prática: escolher um fundo que destaque os elementos expostos. A evitar: cores demasiado semelhantes que fazem os elementos desaparecer visualmente."],
+["Suportes e estruturas", "Pedestais, cubos, plintos e prateleiras elevam os artigos e valorizam a exposição. Boa prática: utilizar suportes adequados e diferentes alturas. A evitar: colocar os artigos diretamente no chão sem intenção cenográfica, pois perdem destaque e valorização visual."],
+["Composição visual", "A composição organiza os elementos e orienta o olhar. Boa prática: criar equilíbrio, diferentes alturas e um ponto de destaque. A evitar: distribuir tudo à mesma altura ou acumular elementos."],
+["Materiais e texturas", "Os materiais e as texturas ajudam a criar identidade e ambiente. Boa prática: combinar materiais com intenção. A evitar: misturar demasiadas texturas sem coerência."],
+["Cenografia", "A cenografia constrói o ambiente e transmite uma ideia. Boa prática: criar um cenário coerente com o conceito da montra. A evitar: acrescentar decoração sem relação com a mensagem."]
+];
+
+function mostrarTema(i) {
+  document.getElementById("titulo-tema").textContent = temas[i][0];
+  document.getElementById("texto-tema").textContent = temas[i][1];
+  document.getElementById("explicacao-montra").style.display = "block";
+}
+function fecharTema() {
+  document.getElementById("explicacao-montra").style.display = "none";
+}
+</script> </body>
 </html>
