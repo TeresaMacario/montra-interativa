@@ -3,75 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Montra interativa de malas de senhora.">
-  <title>Montra | Coleção de malas</title>
+  <meta name="theme-color" content="#f3efe8">
+  <title>Aprender | Atelier Montra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="header">
-    <a class="wordmark" href="#" aria-label="Montra, início">ATELIER <span>MONTRA</span></a>
-    <span class="header-note">COLEÇÃO · 01</span>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Atelier Montra, início">ATELIER MONTRA</a>
+    <span class="edition">RECURSO DE APRENDIZAGEM · VITRINISMO</span>
   </header>
 
   <main>
-    <section class="intro">
-      <p class="kicker">UMA EXPOSIÇÃO INTERATIVA</p>
-      <h1>Detalhes que<br><em>fazem a diferença.</em></h1>
-      <p>Explora a montra. Seleciona uma mala, um foco de luz ou um elemento de exposição para conheceres a intenção de cada escolha.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">APRENDER · 10.º ANO</p>
+      <h1 id="page-title">Os elementos de uma montra.</h1>
+      <p class="intro-copy">Explora a imagem e seleciona cada ponto para descobrires como a iluminação, a cor, os suportes, a composição, os materiais e a cenografia contribuem para a construção de uma montra.</p>
     </section>
 
-    <section class="display">
-      <div class="display-topline">
-        <span>A MONTRA</span>
-        <span>CLICA NOS PONTOS PARA EXPLORAR <b>↘</b></span>
+    <section class="learning" aria-label="Montra interativa para aprender">
+      <div class="visual-heading">
+        <div>
+          <p class="eyebrow">EXPLORAÇÃO INTERATIVA</p>
+          <h2>Observa. Seleciona. Aprende.</h2>
+        </div>
+        <p class="visual-note">Seleciona os seis pontos assinalados.</p>
       </div>
 
-      <div class="window" aria-label="Montra de malas de senhora com elementos interativos">
-        <img class="window-image" src="assets/montra-malas.webp" alt="Montra elegante com três malas de senhora em tons bege e castanho, prateleiras e focos de iluminação quente">
-
-        <!-- Malas: artigos -->
-        <button class="hotspot bag bag-left" data-info="bagLeft" aria-label="Explorar mala bege à esquerda"><span>01</span></button>
-        <button class="hotspot bag bag-center" data-info="bagCenter" aria-label="Explorar mala castanha ao centro"><span>02</span></button>
-        <button class="hotspot bag bag-right" data-info="bagRight" aria-label="Explorar mala castanha à direita"><span>03</span></button>
-
-        <!-- Iluminação -->
-        <button class="hotspot light light-left" data-info="lighting" aria-label="Explorar iluminação esquerda"><span>LUZ</span></button>
-        <button class="hotspot light light-center" data-info="lighting" aria-label="Explorar iluminação central"><span>LUZ</span></button>
-        <button class="hotspot light light-right" data-info="lighting" aria-label="Explorar iluminação direita"><span>LUZ</span></button>
-
-        <!-- Elementos de exposição -->
-        <button class="hotspot shelf shelf-left" data-info="display" aria-label="Explorar prateleiras de exposição"><span>EXPOSIÇÃO</span></button>
-        <button class="hotspot shelf shelf-right" data-info="display" aria-label="Explorar prateleiras de exposição"><span>EXPOSIÇÃO</span></button>
+      <div class="showcase-wrap">
+        <div class="showcase" aria-label="Imagem de uma montra com pontos de aprendizagem">
+          <img src="assets/montra-malas.webp" alt="Exemplo de uma montra com produtos, iluminação e elementos de exposição">
+          <button class="hotspot hotspot-light" type="button" data-topic="lighting" aria-label="Aprender sobre iluminação"><span>1</span></button>
+          <button class="hotspot hotspot-colour" type="button" data-topic="colour" aria-label="Aprender sobre cor e fundo"><span>2</span></button>
+          <button class="hotspot hotspot-supports" type="button" data-topic="supports" aria-label="Aprender sobre suportes e estruturas"><span>3</span></button>
+          <button class="hotspot hotspot-composition" type="button" data-topic="composition" aria-label="Aprender sobre composição visual"><span>4</span></button>
+          <button class="hotspot hotspot-materials" type="button" data-topic="materials" aria-label="Aprender sobre materiais e texturas"><span>5</span></button>
+          <button class="hotspot hotspot-scenography" type="button" data-topic="scenography" aria-label="Aprender sobre cenografia"><span>6</span></button>
+        </div>
       </div>
 
-      <div class="legend">
-        <span><i class="legend-dot bag-dot"></i> Artigos · malas</span>
-        <span><i class="legend-dot light-dot"></i> Iluminação</span>
-        <span><i class="legend-dot shelf-dot"></i> Acessórios de exposição</span>
-      </div>
-    </section>
-
-    <section class="hint">
-      <span class="hint-mark">＋</span>
-      <div><strong>Como explorar a montra</strong><p>Seleciona um dos pontos assinalados. Abre-se uma ficha com a explicação da escolha e do efeito pretendido.</p></div>
+      <nav class="topic-list" aria-label="Temas de aprendizagem">
+        <button type="button" data-topic="lighting"><span class="topic-number">01</span><span>Iluminação</span><span class="topic-arrow">↗</span></button>
+        <button type="button" data-topic="colour"><span class="topic-number">02</span><span>Cor e fundo</span><span class="topic-arrow">↗</span></button>
+        <button type="button" data-topic="supports"><span class="topic-number">03</span><span>Suportes e estruturas</span><span class="topic-arrow">↗</span></button>
+        <button type="button" data-topic="composition"><span class="topic-number">04</span><span>Composição visual</span><span class="topic-arrow">↗</span></button>
+        <button type="button" data-topic="materials"><span class="topic-number">05</span><span>Materiais e texturas</span><span class="topic-arrow">↗</span></button>
+        <button type="button" data-topic="scenography"><span class="topic-number">06</span><span>Cenografia</span><span class="topic-arrow">↗</span></button>
+      </nav>
+      <p class="instruction">Podes selecionar os pontos na imagem ou os temas na lista.</p>
     </section>
   </main>
 
-  <div class="overlay" id="overlay" hidden>
-    <section class="info-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
-      <button class="close" id="close" aria-label="Fechar janela">×</button>
-      <p class="kicker" id="info-category">ELEMENTO DA MONTRA</p>
-      <h2 id="info-title">Título</h2>
-      <p class="lead" id="info-lead"></p>
-      <div class="rule"></div>
-      <p class="label">INTENÇÃO / OBJETIVO</p>
-      <p class="description" id="info-description"></p>
-      <p class="label secondary-label">O QUE SE PRETENDE TRANSMITIR</p>
-      <p class="description" id="info-effect"></p>
+  <footer class="site-footer">
+    <span>ATELIER MONTRA</span>
+    <span>RECURSO DIDÁTICO · VITRINISMO</span>
+  </footer>
+
+  <div class="modal" id="topicModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <button class="modal-close" type="button" aria-label="Fechar" data-close>×</button>
+      <p class="eyebrow" id="modalNumber">TEMA 01</p>
+      <h2 id="modalTitle">Iluminação</h2>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="learning-detail">
+        <h3>Intenção</h3>
+        <p id="modalIntent"></p>
+      </div>
+      <div class="learning-detail">
+        <h3>O que deves observar</h3>
+        <p id="modalObserve"></p>
+      </div>
+      <p class="modal-question" id="modalQuestion"></p>
     </section>
   </div>
-
-  <footer><span>ATELIER MONTRA</span><span>Projeto demonstrativo · Montra interativa</span></footer>
-  <script src="script.js"></script>
 </body>
 </html>
