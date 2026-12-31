@@ -1,139 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aprender Vitrinismo em Realidade Aumentada</title>
-
-  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
-  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-  <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-detector.js"></script>
-  <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-handler.js"></script>
-
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
-    #temas-montra {
-      position: fixed; top: 10px; left: 8px; right: 8px; z-index: 9999;
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-      pointer-events: auto;
-    }
-    #temas-montra button {
-      background: #f3efe8; color: #332b24; border: 1px solid #b9aa96;
-      border-radius: 20px; padding: 9px 11px; font-size: 13px;
-      box-shadow: 0 2px 8px #0003;
-    }
-    #explicacao-montra {
-      display: none; position: fixed; z-index: 10000; left: 10px; right: 10px;
-      bottom: 12px; max-height: 62vh; overflow-y: auto;
-      background: #fffaf2; color: #332b24; padding: 17px;
-      border: 1px solid #d5c7b5; border-radius: 16px;
-      box-shadow: 0 4px 22px #0005;
-    }
-    #explicacao-montra h2 { margin: 0 0 8px; font-size: 21px; }
-    #explicacao-montra p { line-height: 1.4; margin: 8px 0; font-size: 14px; }
-    .comparacao { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
-    .exemplo { border-radius: 12px; padding: 10px; text-align: center; min-width: 0; }
-    .exemplo h3 { margin: 0 0 8px; font-size: 14px; }
-    .exemplo .cena { height: 105px; border-radius: 8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
-    .boa { background: #e8f1e7; border: 2px solid #39834b; }
-    .evitar { background: #eee9e4; border: 2px solid #b94a43; }
-    .boa .cena { background: radial-gradient(ellipse at 50% 5%, #fff8c9 0 8%, #d8c9a9 30%, #5b5148 100%); }
-    .evitar .cena { background: #aaa39b; }
-    .plinto { width: 52px; height: 48px; background: #f7f1e7; border: 1px solid #9a8b78; position:absolute; bottom:12px; }
-    .vaso { width: 25px; height: 33px; background: #b68b65; border-radius: 5px 5px 10px 10px; position:absolute; bottom:60px; }
-    .boa .vaso { filter: drop-shadow(0 0 9px #fff3a0); }
-    .evitar .vaso { opacity: .55; }
-    .fechar { margin-top: 13px; background: #544536; color: white; border: 0; border-radius: 20px; padding: 10px 18px; }
-    @media (max-width: 360px) {
-      #temas-montra button { font-size: 11px; padding: 8px 9px; }
-      .exemplo { padding: 7px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprender Vitrinismo em Realidade Aumentada</title>
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif}
+body{overflow:hidden;background:transparent}
+#topo{position:fixed;z-index:20;top:8px;left:8px;right:8px;text-align:center;pointer-events:none}
+#topo span{display:inline-block;background:#fffaf0ed;color:#3b3028;padding:7px 12px;border-radius:18px;font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0002}
+#temas-montra{position:fixed;z-index:30;top:45px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;pointer-events:auto}
+#temas-montra button{background:#f3efe8;color:#332b24;border:1px solid #b9aa96;border-radius:20px;padding:9px 11px;font-size:12px;font-weight:bold;box-shadow:0 2px 6px #0002}
+#painel{display:none;position:fixed;z-index:50;left:10px;right:10px;top:105px;bottom:10px;overflow:auto;background:#fffaf2;color:#332b24;padding:16px;border-radius:16px;box-shadow:0 5px 25px #0006}
+#painel h2{font-size:20px;margin:0 0 7px}
+#painel .intro{font-size:14px;line-height:1.4;margin:0 0 12px}
+.comparacao{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.exemplo{border:1px solid #ddd2c3;border-radius:12px;padding:8px;background:#fff}
+.exemplo h3{font-size:13px;margin:0 0 6px}
+.exemplo.bom h3{color:#287348}.exemplo.evitar h3{color:#a44337}
+.exemplo svg{display:block;width:100%;height:auto;border-radius:7px;background:#eee9e1}
+.exemplo p{font-size:12px;line-height:1.35;margin:7px 0 0}
+#pergunta{margin:12px 0 8px;padding:10px;background:#f0e8dc;border-radius:10px;font-size:13px;line-height:1.4}
+#fechar{display:block;margin:10px auto 2px;background:#544536;color:white;border:0;padding:11px 22px;border-radius:22px;font-size:14px}
+#aviso{position:fixed;z-index:10;bottom:8px;left:8px;right:8px;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;background:#0005;border-radius:12px;padding:5px;pointer-events:none}
+@media(min-width:700px){#painel{left:50%;right:auto;width:620px;transform:translateX(-50%);top:110px}.exemplo svg{max-height:210px}}
+</style>
 </head>
 <body>
-  <div id="temas-montra" aria-label="Temas de aprendizagem">
-    <button onclick="mostrarTema(0)">Iluminação</button>
-    <button onclick="mostrarTema(1)">Cor e fundo</button>
-    <button onclick="mostrarTema(2)">Suportes</button>
-    <button onclick="mostrarTema(3)">Composição</button>
-    <button onclick="mostrarTema(4)">Materiais</button>
-    <button onclick="mostrarTema(5)">Cenografia</button>
-  </div>
+<div id="topo"><span>VITRINISMO · observa a montra e explora os 6 elementos</span></div>
+<div id="temas-montra">
+<button onclick="mostrarTema(0)">Iluminação</button>
+<button onclick="mostrarTema(1)">Cor e fundo</button>
+<button onclick="mostrarTema(2)">Suportes</button>
+<button onclick="mostrarTema(3)">Composição</button>
+<button onclick="mostrarTema(4)">Materiais</button>
+<button onclick="mostrarTema(5)">Cenografia</button>
+</div>
+<section id="painel" aria-live="polite">
+<h2 id="titulo"></h2><p class="intro" id="intro"></p>
+<div class="comparacao" id="comparacao"></div>
+<div id="pergunta"></div>
+<button id="fechar" onclick="fecharTema()">Fechar</button>
+</section>
+<div id="aviso">Aponta a câmara ao marcador para ver os pedestais em realidade aumentada. Usa os botões para aprender.</div>
 
-  <section id="explicacao-montra" role="dialog" aria-live="polite">
-    <h2 id="titulo-tema"></h2>
-    <p id="texto-tema"></p>
-    <div id="comparacao-tema"></div>
-    <button class="fechar" onclick="fecharTema()">Fechar</button>
-  </section>
+<a-scene embedded vr-mode-ui="enabled:false" renderer="logarithmicDepthBuffer:true; precision:mediump;" arjs="trackingMethod:best; sourceType:webcam; debugUIEnabled:false;">
+  <a-marker type="pattern" url="assets/marker.patt" id="marker-montra">
+    <a-image src="assets/asset.png" position="0 0.65 0" rotation="-90 0 0" width="2.2" height="1.45"></a-image>
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
 
-  <a-scene
-    vr-mode-ui="enabled: false;"
-    loading-screen="enabled: false;"
-    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
-    id="scene"
-    embedded
-    gesture-detector
-  >
-    <a-marker
-      id="animated-marker"
-      type="pattern"
-      preset="custom"
-      url="assets/marker.patt"
-      raycaster="objects: .clickable"
-      emitevents="true"
-      cursor="fuse: false; rayOrigin: mouse;"
-      id="markerA"
-    >
-      <a-image
-        src="assets/asset.png"
-        scale="1 1 1"
-        class="clickable"
-        rotation="-90 0 0"
-        gesture-handler
-      ></a-image>
-    </a-marker>
-    <a-entity camera></a-entity>
-  </a-scene>
-
-  <script>
-    const temas = [
-      ["Iluminação", "A iluminação destaca os elementos principais, cria profundidade e orienta o olhar. Deve valorizar a exposição sem encandear nem criar sombras que escondam os elementos.", "luz"],
-      ["Cor e fundo", "As cores e o fundo criam o ambiente da montra. Escolhe combinações que destaquem os elementos expostos. Evita fundos e artigos com cores demasiado semelhantes.", "cor"],
-      ["Suportes e estruturas", "Pedestais, cubos, plintos e prateleiras elevam os artigos e ajudam a organizar a exposição. Usa suportes adequados e diferentes alturas. Evita colocar artigos diretamente no chão sem intenção cenográfica: podem perder destaque e valorização visual.", "suportes"],
-      ["Composição visual", "A composição organiza os elementos e orienta o olhar. Cria equilíbrio, diferentes alturas e um ponto de destaque. Evita acumular elementos ou colocar tudo à mesma altura.", "composicao"],
-      ["Materiais e texturas", "Os materiais e as texturas ajudam a criar identidade e ambiente. Combina-os com intenção e coerência. Evita misturar demasiadas texturas sem relação entre si.", "materiais"],
-      ["Cenografia", "A cenografia constrói o ambiente e transmite uma ideia ou conceito. Cria um cenário que apoie a mensagem da montra. Evita decoração sem relação com o conceito.", "cenografia"]
-    ];
-
-    function mostrarTema(i) {
-      document.getElementById("titulo-tema").textContent = temas[i][0];
-      document.getElementById("texto-tema").textContent = temas[i][1];
-      const comparacao = document.getElementById("comparacao-tema");
-      comparacao.innerHTML = "";
-
-      if (i === 0) {
-        comparacao.innerHTML = `
-          <div class="comparacao">
-            <div class="exemplo boa">
-              <h3>✓ Boa prática</h3>
-              <div class="cena"><div class="plinto"></div><div class="vaso"></div></div>
-              <p><strong>Foco direcionado</strong><br>Destaca o elemento principal e cria profundidade.</p>
-            </div>
-            <div class="exemplo evitar">
-              <h3>✕ A evitar</h3>
-              <div class="cena"><div class="plinto"></div><div class="vaso"></div></div>
-              <p><strong>Luz uniforme</strong><br>Não cria pontos de interesse nem hierarquia visual.</p>
-            </div>
-          </div>`;
-      }
-      document.getElementById("explicacao-montra").style.display = "block";
-    }
-
-    function fecharTema() {
-      document.getElementById("explicacao-montra").style.display = "none";
-    }
-  </script>
+<script>
+const svgBase=(inner)=>`<svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="180" fill="#eee8df"/><rect x="15" y="12" width="270" height="150" rx="5" fill="#faf7f1" stroke="#b9aa96" stroke-width="2"/>${inner}<rect x="15" y="145" width="270" height="17" fill="#d8cbbb"/></svg>`;
+const desenhos=[
+[
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#443d39"/><path d="M92 22 L135 22 L165 118 L75 118Z" fill="#f8d78a" opacity=".35"/><path d="M207 22 L232 22 L250 118 L185 118Z" fill="#f8d78a" opacity=".3"/><path d="M100 25 L122 25 L145 58 L80 58Z" fill="#fff1bf"/><path d="M105 58 L145 58 L155 117 L90 117Z" fill="#e8bd68" opacity=".25"/><rect x="105" y="112" width="90" height="18" fill="#d7c6ae"/><path d="M130 105 Q120 78 150 70 Q180 78 170 105Z" fill="#c18b51"/>`),
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#b9b6b0"/><rect x="45" y="35" width="210" height="90" fill="#c7c4bf"/><rect x="105" y="112" width="90" height="18" fill="#d7c6ae"/><path d="M130 105 Q120 78 150 70 Q180 78 170 105Z" fill="#bcae9c"/><path d="M30 30 L270 30" stroke="#fff" stroke-width="5" opacity=".5"/>`)
+],
+[
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#233b4a"/><rect x="35" y="32" width="230" height="98" fill="#294d5a"/><rect x="55" y="48" width="190" height="70" rx="4" fill="#e6c58e"/><path d="M115 108 Q100 70 150 57 Q200 70 185 108Z" fill="#9b6742"/><rect x="80" y="112" width="140" height="10" fill="#d8b27b"/>`),
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#b9a98e"/><rect x="35" y="32" width="230" height="98" fill="#c1b399"/><path d="M115 108 Q100 70 150 57 Q200 70 185 108Z" fill="#b9a98e"/><rect x="80" y="112" width="140" height="10" fill="#c1b399"/>`)
+],
+[
+svgBase(`<rect x="25" y="125" width="250" height="12" fill="#b7a18a"/><rect x="78" y="85" width="144" height="40" fill="#d8c7b1"/><rect x="105" y="48" width="90" height="37" fill="#e6d9c8"/><path d="M125 48 Q150 15 175 48Z" fill="#a66e46"/><rect x="125" y="85" width="50" height="25" rx="7" fill="#b77c50"/>`),
+svgBase(`<rect x="25" y="125" width="250" height="12" fill="#b7a18a"/><path d="M125 125 Q110 92 150 85 Q190 92 175 125Z" fill="#b77c50"/><ellipse cx="150" cy="128" rx="55" ry="7" fill="#8f765d"/>`)
+],
+[
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#e6dfd3"/><rect x="65" y="112" width="170" height="14" fill="#c5b39a"/><rect x="115" y="85" width="70" height="27" fill="#d6c3a9"/><rect x="130" y="56" width="40" height="29" fill="#b77c50"/><path d="M150 25 L105 56 L195 56Z" fill="#d8b27b"/><circle cx="150" cy="44" r="13" fill="#c18b51"/>`),
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#e6dfd3"/><rect x="35" y="35" width="55" height="45" fill="#b77c50"/><rect x="110" y="28" width="60" height="62" fill="#d8b27b"/><rect x="195" y="45" width="65" height="38" fill="#8c9b82"/><circle cx="70" cy="118" r="17" fill="#b77c50"/><circle cx="145" cy="112" r="22" fill="#8c9b82"/><circle cx="225" cy="120" r="18" fill="#d8b27b"/><path d="M30 95 L270 35 M35 30 L260 130" stroke="#8c6b5b" stroke-width="5"/>`)
+],
+[
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#d9cdbd"/><rect x="45" y="38" width="210" height="85" fill="#b8a58d"/><path d="M45 55 Q75 35 105 55 T165 55 T225 55 T255 55" stroke="#eee0ca" stroke-width="5" fill="none"/><rect x="90" y="95" width="120" height="23" fill="#d9cdbd"/><path d="M125 95 Q115 65 150 55 Q185 65 175 95Z" fill="#a66e46"/>`),
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#d9cdbd"/><path d="M25 35 L275 135 M25 135 L275 35" stroke="#a66e46" stroke-width="8"/><circle cx="70" cy="55" r="22" fill="#83947d"/><rect x="130" y="32" width="45" height="90" fill="#c4a0a0"/><path d="M195 120 L215 30 L245 120Z" fill="#d6b85f"/><path d="M30 80 L270 80" stroke="#4c6970" stroke-width="9"/>`)
+],
+[
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#e4d8c5"/><rect x="35" y="32" width="230" height="98" fill="#b8c5ad"/><circle cx="150" cy="70" r="26" fill="#f0d7a1"/><path d="M45 125 Q75 65 105 125 M195 125 Q225 65 255 125" fill="#71896d"/><rect x="110" y="110" width="80" height="15" fill="#c5a77e"/>`),
+svgBase(`<rect x="25" y="22" width="250" height="118" fill="#e4d8c5"/><rect x="35" y="32" width="230" height="98" fill="#b8b2a7"/><path d="M40 40 L95 90 L45 120Z" fill="#b34f45"/><circle cx="225" cy="50" r="28" fill="#557b9b"/><rect x="100" y="45" width="55" height="75" fill="#d3b64c"/><path d="M160 130 L190 35 L220 130Z" fill="#71896d"/><path d="M35 85 L265 85" stroke="#9c6742" stroke-width="9"/>`)
+]
+];
+const temas=[
+{nome:"Iluminação",intro:"A luz destaca o artigo principal, cria profundidade e conduz o olhar. A iluminação deve ter intenção.",bom:"Luz direcionada para o artigo principal, criando destaque e sombras suaves.",mau:"Luz igual em todo o espaço: o artigo perde destaque e a montra fica sem profundidade.",pergunta:"Observa: em qual das imagens o teu olhar encontra primeiro o artigo? Porquê?"},
+{nome:"Cor e fundo",intro:"A cor do fundo deve ajudar a distinguir os artigos e reforçar o ambiente da montra.",bom:"Fundo contrastante, mas harmonioso: o artigo destaca-se sem competir com o cenário.",mau:"Fundo e artigo com tons demasiado semelhantes: os contornos e os detalhes perdem-se.",pergunta:"Observa: qual das opções permite identificar melhor o artigo exposto?"},
+{nome:"Suportes e estruturas",intro:"Pedestais, cubos, plintos e prateleiras elevam os artigos e ajudam a organizar diferentes alturas.",bom:"O artigo está elevado num suporte adequado, ganhando presença e valorização.",mau:"O artigo está diretamente no chão, sem intenção cenográfica, e perde destaque.",pergunta:"Observa: que opção dá mais importância ao artigo? Em que situação faria sentido usar o chão?"},
+{nome:"Composição visual",intro:"A composição organiza os elementos, cria hierarquia e equilíbrio. Deve existir um ponto focal.",bom:"Poucos elementos, alturas variadas e um ponto focal claro.",mau:"Muitos elementos dispersos e sem hierarquia: o olhar não sabe onde parar.",pergunta:"Observa: qual das opções tem um ponto focal mais evidente?"},
+{nome:"Materiais e texturas",intro:"Os materiais e as texturas dão identidade à montra. Devem combinar com o conceito e não competir com os artigos.",bom:"Materiais coerentes e em número controlado, que reforçam o ambiente.",mau:"Demasiadas texturas e materiais diferentes: criam ruído visual e distraem.",pergunta:"Observa: que conjunto parece ter uma identidade mais coerente?"},
+{nome:"Cenografia",intro:"A cenografia cria um ambiente e conta uma ideia ou pequena história. Todos os elementos devem contribuir para o conceito.",bom:"Um tema reconhecível e elementos que trabalham em conjunto para contar uma história.",mau:"Elementos sem relação entre si: não existe uma ideia clara nem uma narrativa.",pergunta:"Observa: que história ou ambiente consegues imaginar em cada opção?"}
+];
+function mostrarTema(i){
+ const t=temas[i]; document.getElementById("titulo").textContent=t.nome;
+ document.getElementById("intro").textContent=t.intro;
+ document.getElementById("comparacao").innerHTML=
+ `<article class="exemplo bom"><h3>✓ BOA OPÇÃO</h3>${desenhos[i][0]}<p>${t.bom}</p></article>
+ <article class="exemplo evitar"><h3>✕ A EVITAR</h3>${desenhos[i][1]}<p>${t.mau}</p></article>`;
+ document.getElementById("pergunta").textContent=t.pergunta;
+ document.getElementById("painel").style.display="block";
+}
+function fecharTema(){document.getElementById("painel").style.display="none";}
+</script>
 </body>
 </html>
