@@ -1,41 +1,139 @@
-<!doctype html>
-<html>
-    <head>
-        <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
-        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-detector.js"></script>
-        <script src="https://raw.githack.com/AR-js-org/studio-backend/master/src/modules/marker/tools/gesture-handler.js"></script>
-    </head>
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratório digital de vitrinismo para alunos do 10.º ano.">
+  <title>Laboratório de Vitrinismo | Aprender, Experimentar e Construir</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Laboratório de Vitrinismo">
+      <span class="brand-mark">V</span>
+      <span>LABORATÓRIO <b>DE VITRINISMO</b></span>
+    </a>
+    <span class="course-tag">10.º ANO · CURSO DE VITRINISMO</span>
+  </header>
 
-    <body style="margin: 0; overflow: hidden;">
-        <a-scene
-            vr-mode-ui="enabled: false;"
-            loading-screen="enabled: false;"
-            arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
-            id="scene"
-            embedded
-            gesture-detector
-        >
-            <a-marker
-                id="animated-marker"
-                type="pattern"
-                preset="custom"
-                url="assets/marker.patt"
-                raycaster="objects: .clickable"
-                emitevents="true"
-                cursor="fuse: false; rayOrigin: mouse;"
-                id="markerA"
-            >
-                <a-image
-                    src="assets/asset.png"
-                    scale="1 1 1"
-                    class="clickable"
-                    rotation="-90 0 0"
-                    gesture-handler
-                ></a-image>
-            </a-marker>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">APRENDER FAZENDO</p>
+        <h1>Uma montra não acontece por acaso.</h1>
+        <p class="intro">Descobre como a composição, a cor, a iluminação e os suportes trabalham em conjunto. Explora, experimenta e constrói a tua própria proposta.</p>
+        <a class="primary-link" href="#areas">Começar a explorar <span>↘</span></a>
+      </div>
+      <div class="hero-window" aria-label="Exemplo de montra vazia com suportes e iluminação">
+        <div class="window-ceiling"><i></i><i></i><i></i></div>
+        <div class="window-wall">
+          <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div>
+          <div class="plinth plinth-tall"></div><div class="plinth plinth-low"></div><div class="plinth plinth-mid"></div>
+          <div class="floor-line"></div>
+        </div>
+      </div>
+    </section>
 
-            <a-entity camera></a-entity>
-        </a-scene>
-    </body>
+    <section class="intro-strip" id="areas">
+      <div><span class="number">01</span><h2>Aprender</h2><p>Conhecer os elementos e compreender a sua função.</p><button class="text-button" data-go="learn">Explorar componentes ↗</button></div>
+      <div><span class="number">02</span><h2>Experimentar</h2><p>Alterar cores, luz e suportes e observar o efeito.</p><button class="text-button" data-go="try">Abrir laboratório ↗</button></div>
+      <div><span class="number">03</span><h2>Construir</h2><p>Planear e organizar uma composição de montra.</p><button class="text-button" data-go="build">Criar uma montra ↗</button></div>
+    </section>
+
+    <section class="workspace" id="learn">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÁREA 01 · CONHECIMENTO</p><h2>Aprender: conhecer os componentes</h2></div>
+        <p>Seleciona um marcador na montra para descobrir a intenção de cada elemento.</p>
+      </div>
+      <div class="learn-layout">
+        <div class="interactive-window" id="learnWindow">
+          <div class="mini-ceiling"><span></span><span></span><span></span></div>
+          <div class="mini-wall">
+            <button class="hotspot hs-light" data-topic="lighting" aria-label="Iluminação">1</button>
+            <button class="hotspot hs-colour" data-topic="colour" aria-label="Cor e fundo">2</button>
+            <button class="hotspot hs-plinth" data-topic="supports" aria-label="Suportes">3</button>
+            <button class="hotspot hs-layout" data-topic="composition" aria-label="Composição">4</button>
+            <div class="mini-beam beam-a"></div><div class="mini-beam beam-b"></div>
+            <div class="mini-pedestal p-a"></div><div class="mini-pedestal p-b"></div><div class="mini-pedestal p-c"></div>
+          </div>
+          <div class="window-caption">MONTRA DE ESTUDO · SEM PRODUTOS</div>
+        </div>
+        <article class="info-panel" aria-live="polite">
+          <p class="eyebrow" id="topicKicker">SELECIONA UM MARCADOR</p>
+          <h3 id="topicTitle">A montra é uma composição</h3>
+          <p id="topicText">Cada elemento deve ter uma função. Clica nos números da montra para explorar os componentes e perceber como contribuem para a comunicação visual.</p>
+          <div class="info-block"><b>Intenção</b><p id="topicPurpose">Organizar o espaço para comunicar uma ideia e orientar o olhar.</p></div>
+          <div class="info-block"><b>Cuidados a ter</b><p id="topicTip">Evitar excesso de elementos e garantir que existe uma hierarquia visual clara.</p></div>
+        </article>
+      </div>
+      <div class="topic-chips">
+        <button data-topic="lighting">Iluminação</button><button data-topic="colour">Cor e fundo</button><button data-topic="supports">Suportes</button><button data-topic="composition">Composição</button><button data-topic="materials">Materiais e texturas</button><button data-topic="story">Conceito e cenografia</button>
+      </div>
+    </section>
+
+    <section class="workspace experiment" id="try">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÁREA 02 · EXPLORAÇÃO</p><h2>Experimentar: testar decisões</h2></div>
+        <p>Altera os parâmetros e observa como pequenas decisões mudam o ambiente da montra.</p>
+      </div>
+      <div class="experiment-layout">
+        <div class="controls">
+          <label for="wallColour">Cor do fundo <output id="wallColourValue">Areia</output></label>
+          <select id="wallColour"><option value="#d8cbb8">Areia</option><option value="#eee9df">Marfim</option><option value="#6d7569">Verde seco</option><option value="#30363a">Carvão</option><option value="#b7c5c6">Azul acinzentado</option></select>
+          <label for="lightStrength">Intensidade da iluminação <output id="lightValue">70%</output></label>
+          <input id="lightStrength" type="range" min="10" max="100" value="70">
+          <label for="supportHeight">Altura dos suportes <output id="heightValue">Média</output></label>
+          <input id="supportHeight" type="range" min="1" max="3" value="2">
+          <label for="lightTone">Temperatura da luz</label>
+          <select id="lightTone"><option value="#ffe3ad">Quente</option><option value="#fff4d9">Neutra</option><option value="#d9e8ff">Fria</option></select>
+          <button class="secondary-button" id="resetExperiment">Repor experiência</button>
+        </div>
+        <div class="experiment-stage" id="experimentStage">
+          <div class="stage-lights"><i></i><i></i><i></i></div>
+          <div class="stage-glow"></div>
+          <div class="stage-platform stage-one"></div><div class="stage-platform stage-two"></div><div class="stage-platform stage-three"></div>
+          <div class="stage-floor"></div>
+          <span class="stage-label">PRÉ-VISUALIZAÇÃO DA MONTRA</span>
+        </div>
+      </div>
+      <p class="learning-note"><b>Desafio:</b> experimenta um fundo escuro com luz fria e depois um fundo claro com luz quente. Que ambiente é criado em cada caso? Qual destaca melhor os suportes?</p>
+    </section>
+
+    <section class="workspace" id="build">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÁREA 03 · PROJETO</p><h2>Construir: planear uma montra</h2></div>
+        <p>Começa por definir uma intenção. Depois adiciona elementos ao espaço e justifica as tuas escolhas.</p>
+      </div>
+      <div class="builder-layout">
+        <div class="builder-tools">
+          <h3>Elementos disponíveis</h3>
+          <p>Seleciona um elemento para o adicionar à composição.</p>
+          <button class="add-element" data-add="pedestal"><span class="tool-shape pedestal-icon"></span> Pedestal / cubo <b>+</b></button>
+          <button class="add-element" data-add="shelf"><span class="tool-shape shelf-icon"></span> Prateleira <b>+</b></button>
+          <button class="add-element" data-add="panel"><span class="tool-shape panel-icon"></span> Painel de fundo <b>+</b></button>
+          <button class="add-element" data-add="plant"><span class="tool-shape plant-icon">✳</span> Elemento decorativo <b>+</b></button>
+          <label class="builder-label" for="concept">Conceito / tema da montra</label>
+          <input id="concept" type="text" placeholder="Ex.: Formas naturais">
+          <label class="builder-label" for="reason">Justificação das escolhas</label>
+          <textarea id="reason" rows="4" placeholder="Escolhi estes suportes porque..."></textarea>
+          <button class="secondary-button" id="clearBuild">Limpar composição</button>
+        </div>
+        <div class="builder-preview-wrap">
+          <div class="builder-toolbar"><span>ÁREA DE COMPOSIÇÃO</span><span id="elementCount">0 elementos</span></div>
+          <div class="builder-stage" id="builderStage"><p class="empty-hint">A tua montra começa aqui.<br>Adiciona elementos no painel ao lado.</p></div>
+          <button class="primary-button" id="summaryButton">Ver resumo do projeto</button>
+          <div class="summary" id="projectSummary" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">PENSAR · TESTAR · JUSTIFICAR</p>
+      <h2>Uma boa montra comunica antes mesmo de alguém entrar na loja.</h2>
+      <p>Observa, experimenta e fundamenta cada decisão. O objetivo não é decorar: é comunicar através do espaço.</p>
+    </section>
+  </main>
+  <footer><span>LABORATÓRIO DE VITRINISMO</span><span>Recurso didático · 10.º ano</span></footer>
+  <script src="script.js"></script>
+</body>
 </html>

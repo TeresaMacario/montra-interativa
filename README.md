@@ -1,25 +1,17 @@
-# Montra Interativa — Malas de Senhora
+# Laboratório de Vitrinismo
 
-Montra frontal inspirada na imagem de referência fornecida, com três malas, focos de iluminação e prateleiras interativas.
+Recurso didático inicial para alunos do 10.º ano do curso de Vitrinismo.
 
-## Ficheiros
-- `index.html` — estrutura da página.
-- `style.css` — aspeto visual e posicionamento dos pontos clicáveis.
-- `script.js` — textos e funcionamento das interações.
-- `assets/montra-malas.webp` — imagem de referência usada como cenário da montra.
+## Conteúdos
+- **Aprender:** marcadores interativos sobre iluminação, cor, suportes, composição, materiais e cenografia.
+- **Experimentar:** controlos para alterar cor do fundo, intensidade e temperatura da luz e altura dos suportes.
+- **Construir:** adicionar e retirar elementos esquemáticos, definir conceito e escrever uma justificação.
 
-## Personalizar os textos
-Editar `script.js`. Cada elemento tem `title`, `lead`, `description` e `effect`.
+## Publicação no Netlify
+1. Extraia o ZIP para uma pasta no computador.
+2. Entre na sua conta Netlify e abra o site já existente.
+3. Vá a **Deploys**.
+4. Na zona de deploy manual, arraste a pasta `laboratorio_vitrinismo` (a pasta que contém diretamente `index.html`, `style.css` e `script.js`) para a área de carregamento.
+5. Aguarde que o novo deploy fique publicado. O endereço do site mantém-se.
 
-## Ajustar os pontos clicáveis
-Editar `style.css`. As classes `.bag-left`, `.bag-center`, `.bag-right`, `.light-left`, `.light-center`, `.light-right`, `.shelf-left` e `.shelf-right` definem a posição dos pontos sobre a imagem.
-
-## Publicar no GitHub Pages
-1. Criar um repositório público chamado `montra-interativa`.
-2. Carregar todos os ficheiros e a pasta `assets` para a raiz do repositório.
-3. Abrir Settings → Pages.
-4. Em Build and deployment, escolher Deploy from a branch.
-5. Selecionar `main` e `/ (root)` e guardar.
-6. Abrir o endereço indicado pelo GitHub Pages.
-
-A imagem de referência é usada como cenário visual. Os pontos clicáveis abrem fichas explicativas; nesta fase ainda não são modelos 3D nem AR.
+Este protótipo é uma aplicação web 2D. Ainda não inclui modelos 3D nem Realidade Aumentada; esses elementos podem ser acrescentados numa fase posterior.
